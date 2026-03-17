@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema de Monty Hall - Simulación</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Problema de Monty Hall 🐐</h1>
+            <p class="subtitle">Simulación: El jugador <strong>siempre cambia</strong> de puerta</p>
+        </header>
+
+        <section class="explanation">
+            <h2>📖 ¿En qué consiste?</h2>
+            <p>
+                En un programa de TV, el participante elige una de <strong>3 puertas</strong>.
+                Detrás de una hay un <strong>automóvil</strong> 🚗 y detrás de las otras dos hay <strong>cabras</strong> 🐐.
+                Después de elegir, el presentador abre una puerta con una cabra y le pregunta si desea
+                <strong>cambiar de puerta</strong>. En esta simulación, el jugador <em>siempre cambia</em>.
+            </p>
+            <div class="formula-box">
+                <p>Estimamos la probabilidad como:</p>
+                <div class="formula">
+                    P(ganar) ≈ <span class="frac"><span class="num"># casos con éxito</span><span class="den"># casos totales</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulación visual interactiva -->
+        <section class="interactive-sim">
+            <h2>🎮 Simulación Visual (paso a paso)</h2>
+            <div class="doors-container">
+                <div class="door" id="door-0">
+                    <div class="door-front">
+                        <span class="door-number">1</span>
+                        <span class="door-icon">❓</span>
+                    </div>
+                    <div class="door-back" id="door-back-0"></div>
+                    <div class="door-label" id="door-label-0"></div>
+                </div>
+                <div class="door" id="door-1">
+                    <div class="door-front">
+                        <span class="door-number">2</span>
+                        <span class="door-icon">❓</span>
+                    </div>
+                    <div class="door-back" id="door-back-1"></div>
+                    <div class="door-label" id="door-label-1"></div>
+                </div>
+                <div class="door" id="door-2">
+                    <div class="door-front">
+                        <span class="door-number">3</span>
+                        <span class="door-icon">❓</span>
+                    </div>
+                    <div class="door-back" id="door-back-2"></div>
+                    <div class="door-label" id="door-label-2"></div>
+                </div>
+            </div>
+            <div class="sim-info" id="sim-info">Presiona "Jugar" para iniciar una ronda visual.</div>
+            <button class="btn btn-play" id="btn-play" onclick="playVisualRound()">▶ Jugar una ronda</button>
+        </section>
+
+        <!-- Simulaciones masivas -->
+        <section class="mass-simulation">
+            <h2>📊 Simulaciones Masivas</h2>
+            <p>Se ejecutan las simulaciones con los valores de <em>n</em> indicados. El jugador <strong>siempre cambia</strong> de puerta.</p>
+            
+            <div class="controls">
+                <button class="btn btn-run" onclick="runAllSimulations()">🚀 Ejecutar todas las simulaciones</button>
+                <div class="custom-sim">
+                    <label for="custom-n">Personalizado: n = </label>
+                    <input type="number" id="custom-n" min="1" max="1000000" value="10000">
+                    <button class="btn btn-custom" onclick="runCustomSimulation()">Simular</button>
+                </div>
+            </div>
+
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th>Repeticiones (n)</th>
+                        <th># Casos con éxito (Ganó)</th>
+                        <th># Casos totales</th>
+                        <th>P(ganar) = éxitos / total</th>
+                        <th>Barra de progreso</th>
+                    </tr>
+                </thead>
+                <tbody id="results-body">
+                    <!-- Se llena dinámicamente -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Gráfica -->
+        <section class="chart-section">
+            <h2>📈 Convergencia de la Probabilidad</h2>
+            <p>Observa cómo la probabilidad estimada converge al valor teórico de <strong>2/3 ≈ 0.6667</strong>.</p>
+            <div class="chart-container">
+                <canvas id="chart-canvas" width="800" height="400"></canvas>
+            </div>
+        </section>
+
+        <!-- Explicación teórica -->
+        <section class="theory">
+            <h2>🧮 ¿Por qué conviene cambiar?</h2>
+            <div class="theory-grid">
+                <div class="theory-card stay">
+                    <h3>🔴 Si NO cambias</h3>
+                    <p>Ganas solo si tu elección inicial fue correcta.</p>
+                    <div class="prob">P(ganar) = <span class="frac"><span class="num">1</span><span class="den">3</span></span> ≈ 33.33%</div>
+                </div>
+                <div class="theory-card switch">
+                    <h3>🟢 Si CAMBIAS</h3>
+                    <p>Ganas si tu elección inicial fue incorrecta (2 de 3 veces).</p>
+                    <div class="prob">P(ganar) = <span class="frac"><span class="num">2</span><span class="den">3</span></span> ≈ 66.67%</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Simulación del Problema de Monty Hall — Probabilidad y Estadística 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
